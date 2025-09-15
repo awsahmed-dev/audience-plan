@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Salla AI Development Blueprint - Presentation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            background-color: #f8fafc; /* Lighter gray background */
+        }
+        .slide {
+            min-height: 90vh;
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 1;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 45vh;
+            max-height: 500px;
+        }
+        .small-chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 280px;
+        }
+        .flow-node {
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #1e293b;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            font-weight: 500;
+            min-width: 180px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .flow-node-ai {
+             border: 2px solid #0d9488;
+             background-color: #f0fdfa;
+             color: #0f766e;
+        }
+        .flow-arrow {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #94a3b8;
+            font-size: 2rem;
+            font-weight: 300;
+            padding: 0 1rem;
+        }
+        .pagination-dot {
+            transition: background-color 0.3s ease;
+        }
+        .pagination-dot.active {
+            background-color: #0f172a;
+        }
+        .nav-button {
+            background-color: white;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s ease;
+        }
+        .nav-button:hover:not(:disabled) {
+            background-color: #0f172a;
+            color: white;
+            border-color: #0f172a;
+        }
+    </style>
+</head>
+<body class="bg-slate-100">
+    <!-- 
+    Chosen Color Palette: Elegant & Minimalist (Grays, Slate, and a Teal Accent: #0d9488)
+
+    Narrative Plan: The infographic, "The Salla AI Development Blueprint," visualizes the key development and UX considerations. This version has been refined for a kickoff meeting, consolidating foundational concepts into a single "Core Experience" slide to focus the discussion on the more strategic elements.
+
+    Visualization Choices:
+    - Core Experience: Merged concepts of Onboarding, Conversation Flow, and Feedback into a single, high-level overview using styled HTML/CSS. (No SVG)
+    - Platform Questions: A new HTML/CSS flowchart showing the "Guide & Pivot" strategy. (No SVG, No Mermaid JS)
+    - Core Intelligence: A detailed HTML/CSS flowchart showing the AI's "thought process" and a Chart.js Donut Chart to visualize a segment comparison. (Canvas, No SVG)
+    - Analytics: Chart.js Bar Chart to compare the importance of different tracking metrics. (Canvas, No SVG)
+
+    CRITICAL CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in this output.
+    -->
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <!-- Slide 1: Title -->
+        <section class="slide active">
+            <header class="text-center">
+                <h1 class="text-5xl md:text-6xl font-black text-slate-900 mb-4">The Salla AI Development Blueprint</h1>
+                <p class="text-xl text-slate-600">A Visual Guide to a World-Class Chat Experience</p>
+                <p class="text-slate-500 mt-8 text-sm">Use the arrows below to navigate</p>
+            </header>
+        </section>
+
+        <!-- Slide 2: The Core User Experience (NEW CONSOLIDATED SLIDE) -->
+        <section class="slide">
+            <div>
+                <h2 class="text-4xl font-bold text-slate-800 mb-4 text-center">1. The Core User Experience</h2>
+                <p class="text-slate-600 mb-10 text-center max-w-3xl mx-auto">To ensure user adoption and trust, the foundational interaction model must be clear, responsive, and continuously improving. These are the non-negotiable pillars of the user experience.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3 text-center">Onboarding</h3>
+                        <p class="text-sm text-slate-600 text-center">A welcome modal must clearly state the AI's purpose, manage expectations, and provide suggested prompts to guide the user's first interaction successfully.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3 text-center">Conversation Flow</h3>
+                        <p class="text-sm text-slate-600 text-center">The interface must handle the asynchronous nature of AI by showing loading states, streaming responses, and always giving the user control to stop generation.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+                        <h3 class="text-xl font-bold text-slate-800 mb-3 text-center">Feedback Loop</h3>
+                        <p class="text-sm text-slate-600 text-center">A structured, multi-option feedback mechanism (e.g., "was this irrelevant?", "was the data incorrect?") is essential for gathering actionable data to retrain the model.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Slide 3: Platform Questions -->
+        <section class="slide">
+             <div>
+                <h2 class="text-4xl font-bold text-slate-800 mb-4 text-center">2. Handling Salla Platform Questions</h2>
+                <p class="text-slate-600 mb-10 text-center max-w-3xl mx-auto">The AI must be a helpful guide, not a dead end. When asked about general Salla features, it should direct the user to the correct tool and then pivot back to its primary function: creating an audience.</p>
+                <h3 class="text-2xl font-bold text-slate-700 mb-6 text-center">The "Guide & Pivot" Strategy</h3>
+                <div class="flex flex-col items-center space-y-4 text-sm md:text-base">
+                    <div class="flow-node">User asks: "How do I set up a discount coupon?"</div>
+                    <div class="flow-arrow transform rotate-90">↓</div>
+                    <div class="flow-node flow-node-ai">AI Guides: "You can create coupons in your dashboard under 'Marketing' > 'Coupons'."</div>
+                    <div class="flow-arrow transform rotate-90">↓</div>
+                    <div class="flow-node flow-node-ai">AI Pivots: "Once you've created your coupon, would you like me to build a segment of your 'Best Customers' to send it to?"</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Core Intelligence - Flow -->
+        <section class="slide">
+             <div>
+                <h2 class="text-4xl font-bold text-slate-800 mb-4 text-center">3. Core Intelligence: Data Reflection</h2>
+                <p class="text-slate-600 mb-10 text-center max-w-3xl mx-auto">This is the heart of the AI. It outlines the process for analyzing a user's request, reflecting on the data, and proactively recommending "better" segments. This model turns the AI into a strategic partner.</p>
+                <h3 class="text-2xl font-bold text-slate-700 mb-6 text-center">The AI's "Thought Process" Flow</h3>
+                <div class="flex flex-col items-center space-y-4 text-sm md:text-base">
+                    <div class="flow-node">User asks: "Find my top spenders"</div>
+                    <div class="flow-arrow transform rotate-90">↓</div>
+                    <div class="flow-node flow-node-ai">1. Intent Analysis: Goal is "Find high-value customers"</div>
+                    <div class="flow-arrow transform rotate-90">↓</div>
+                    <div class="flow-node">2. Initial Segment created: "Top Spenders"</div>
+                    <div class="flow-arrow transform rotate-90">↓</div>
+                    <div class="flow-node flow-node-ai">3. Data Reflection: "This segment has high AOV, but low frequency and diversity."</div>
+                    <div class="flow-arrow transform rotate-90">↓</div>
+                    <div class="flow-node">4. Comparative Analysis: AI scans for segments with higher overall value (LTV)</div>
+                    <div class="flow-arrow transform rotate-90">↓</div>
+                    <div class="flow-node flow-node-ai">5. Recommendation: Propose a "Champions" segment which has better LTV and retention.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Core Intelligence - Recommendation -->
+        <section class="slide">
+            <div class="w-full">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4 text-center">3. Core Intelligence: Recommendations</h2>
+                 <p class="text-slate-600 mb-10 text-center max-w-3xl mx-auto">The AI must present its recommendation clearly, comparing the user's initial segment with its "smarter" suggestion. This visual card shows the key difference in a primary metric, like Lifetime Value (LTV).</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
+                     <div class="bg-white border border-slate-200 rounded-lg p-6 shadow-sm">
+                        <h4 class="text-lg font-bold text-slate-800 text-center mb-2">Segment Comparison</h4>
+                        <p class="text-sm text-slate-600 text-center mb-4">"While 'Top Spenders' is a good segment, I found 'Champions' have a higher overall Lifetime Value. They might be a better target for your campaign."</p>
+                        <div class="bg-white p-4 rounded-md">
+                            <div class="small-chart-container">
+                                <canvas id="comparisonChart"></canvas>
+                            </div>
+                        </div>
+                     </div>
+                     <div class="text-sm">
+                        <h4 class="text-xl font-bold text-slate-800 mb-4">Key Comparison Metrics</h4>
+                        <p class="text-slate-600 mb-4">The AI should compare segments based on key business outcomes, not just raw RFM-D scores. This makes the recommendation more strategic.</p>
+                        <ul class="list-disc list-inside text-slate-700 space-y-3">
+                            <li>**Lifetime Value (LTV):** The ultimate measure of a customer's worth.</li>
+                            <li>**Purchase Frequency:** How often they return.</li>
+                            <li>**Churn Risk:** Likelihood of them leaving.</li>
+                            <li>**Product Diversity:** Openness to new products.</li>
+                        </ul>
+                     </div>
+                </div>
+            </div>
+        </section>
+            
+        <!-- Slide 6: Analytics -->
+        <section class="slide">
+            <div class="w-full">
+                <h2 class="text-4xl font-bold text-slate-800 mb-4 text-center">4. Measuring Success: Analytics & Monitoring</h2>
+                <p class="text-slate-600 mb-10 text-center max-w-3xl mx-auto">To improve the AI, we need to understand how it's being used. The development team must build analytics hooks from the start to track key performance indicators and identify areas for improvement.</p>
+                <div class="chart-container">
+                    <canvas id="analyticsChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <footer class="fixed bottom-0 left-0 w-full p-4 bg-slate-100/80 backdrop-blur-sm">
+            <div class="max-w-6xl mx-auto flex items-center justify-between">
+                <button id="prevBtn" class="nav-button px-6 py-2 rounded-md font-semibold disabled:bg-slate-200 disabled:cursor-not-allowed">Previous</button>
+                <div id="pagination" class="flex items-center justify-center space-x-2"></div>
+                <button id="nextBtn" class="nav-button px-6 py-2 rounded-md font-semibold">Next</button>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        let slides = [];
+        let dots = [];
+        let analyticsChartInstance = null;
+        let comparisonChartInstance = null;
+
+        const processLabel = (label) => {
+            if (label.length <= 16) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > 16) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            lines.push(currentLine.trim());
+            return lines;
+        };
+
+        const tooltipTitleCallback = function(tooltipItems) {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+              return label.join(' ');
+            } else {
+              return label;
+            }
+        };
+
+        function showSlide(n) {
+            slides.forEach((slide, index) => {
+                slide.classList.remove('active');
+                if (index === n) {
+                    slide.classList.add('active');
+                }
+            });
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === n);
+            });
+
+            document.getElementById('prevBtn').disabled = n === 0;
+            document.getElementById('nextBtn').disabled = n === slides.length - 1;
+            
+            if (n === slides.length - 1) { 
+                renderAnalyticsChart();
+            }
+            if (n === 4) { 
+                renderComparisonChart();
+            }
+
+            currentSlide = n;
+        }
+
+        function changeSlide(n) {
+            showSlide(currentSlide + n);
+        }
+
+        function renderAnalyticsChart() {
+            if (analyticsChartInstance) return;
+            const analyticsCtx = document.getElementById('analyticsChart').getContext('2d');
+            const analyticsLabels = [
+                'Session Success Rate', 
+                'Most Common Prompts', 
+                'Feedback Scores', 
+                'Drop-off Points', 
+                'Most Used Scenarios'
+            ].map(processLabel);
+            analyticsChartInstance = new Chart(analyticsCtx, {
+                type: 'bar',
+                data: {
+                    labels: analyticsLabels,
+                    datasets: [{
+                        label: 'Metric Importance',
+                        data: [95, 85, 80, 70, 75],
+                        backgroundColor: ['#14b8a6', '#5eead4', '#99f6e4', '#ccfbf1', '#f0fdfa'],
+                        borderColor: '#0f766e',
+                        borderWidth: 1,
+                        borderRadius: 5,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+                    plugins: {
+                        legend: { display: false },
+                        title: { display: true, text: 'Key Metrics for Salla AI Performance', font: { size: 18, weight: 'bold' }, color: '#1e293b' },
+                        tooltip: { callbacks: { title: tooltipTitleCallback } }
+                    },
+                    scales: {
+                        x: { beginAtZero: true, grid: { color: '#e2e8f0' }, ticks: { color: '#475569' } },
+                        y: { grid: { display: false }, ticks: { color: '#475569' } }
+                    }
+                }
+            });
+        }
+        
+        function renderComparisonChart() {
+            if (comparisonChartInstance) return;
+            const comparisonCtx = document.getElementById('comparisonChart').getContext('2d');
+            comparisonChartInstance = new Chart(comparisonCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Champions (Recommended)', 'Top Spenders (Initial)'],
+                    datasets: [{
+                        label: 'Lifetime Value (LTV)',
+                        data: [150000, 85000],
+                        backgroundColor: ['#0d9488', '#99f6e4'],
+                        borderColor: '#f8fafc',
+                        borderWidth: 4,
+                    }]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: {color: '#475569'} },
+                        title: { display: true, text: 'Lifetime Value Comparison', font: { size: 16, weight: 'bold' }, color: '#1e293b' },
+                        tooltip: { callbacks: { title: tooltipTitleCallback } }
+                    },
+                    cutout: '60%'
+                }
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            slides = document.querySelectorAll('.slide');
+            const paginationContainer = document.getElementById('pagination');
+            
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.classList.add('w-2.5', 'h-2.5', 'bg-slate-300', 'rounded-full', 'cursor-pointer', 'pagination-dot');
+                dot.onclick = () => showSlide(i);
+                paginationContainer.appendChild(dot);
+                dots.push(dot);
+            });
+            
+            document.getElementById('prevBtn').onclick = () => changeSlide(-1);
+            document.getElementById('nextBtn').onclick = () => changeSlide(1);
+
+            showSlide(currentSlide);
+        });
+    </script>
+</body>
+</html>
+
